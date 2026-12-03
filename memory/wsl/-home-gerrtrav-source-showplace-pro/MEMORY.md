@@ -1,101 +1,140 @@
-- [jira-parking-lot-to-in-progress](jira-parking-lot-to-in-progress.md) — How to move an SPPRO Jira ticket from Parking Lot to In Progress; the user…
-- [ithd-finish-internal-qa-note](ithd-finish-internal-qa-note.md) — When an ITHD ticket's work is merged, leave it In Progress and post the QA…
-- [local-login-superadmin](local-login-superadmin.md) — To log in to the local showplace-pro app (e.g. for browser testing), use…
-- [git-workflow-preferences](git-workflow-preferences.md) — Always branch before any code change (never work on master); small commits; land by rebase + local ff merge
-- [jira-finish-to-qa](jira-finish-to-qa.md) — When an SPPRO ticket is finished: land, push to prodev (and origin) first, then post QA instructions and move to Quality Audit
-- [jira-ticket-workflow](jira-ticket-workflow.md) — Always transition a Jira ticket to "In Progress" when starting work on it
-- [quote-open-refreshes-pricing](quote-open-refreshes-pricing.md) — Opening a quote refreshes its pricing and editing job info locks it, so…
-- [production-log-rotation](production-log-rotation.md) — laravel.log rotated by system logrotate (no daily channel); auth.log rotates via logs:rotate-auth
-- [jira-comment-tone](jira-comment-tone.md) — Jira ticket comment tone depends on the project: customer-facing for ITHD, developer-facing otherwise
-- [prefer-permissions-over-roles](prefer-permissions-over-roles.md) — When implementing authorization/access-control logic, gate on a Spatie…
-- [ithd-draft-comments-only](ithd-draft-comments-only.md) — Never write to ITHD tickets; give the user the comment text to post themselves
-- [local-capacity-test-data](local-capacity-test-data.md) — Local DB has no capacity headers/scheduled quotes; how to seed them to browser-test capacity
-- [frontier-entered-date-pricing](frontier-entered-date-pricing.md) — OHP OHENTM/OHENTY drives pricing and auto-reprices; encode via SWPSYS040.DATES
-- [staging-remote-prodev](staging-remote-prodev.md) — "Push to dev/staging" = `git push prodev master`; auto-deploys; site is https://pro-staging.showplacewood.com/
-- [staging-dealer-login](staging-dealer-login.md) — Staging dealer login tiffany@reposakitchens.com (profile now on SH2200 since 2026-10-20); password in $STAGING_APP_PASSWORD
-- [missing-field-check-typo-first](missing-field-check-typo-first.md) — A check on a non-existent field is probably a typo of a real column (orders_status → order_status); fix it, don't delete it
-- [production-readonly-db](production-readonly-db.md) — Query prod read-only: host 100.94.240.37 (not the ProxySQL IP), user readonly_claude, $PROD_RO_DB_PASSWORD, via Sail mariadb client
-- [order-amount-columns-exclusive](order-amount-columns-exclusive.md) — orders rows fill only quote_amount OR order_amount, so totalAmount() (their sum) is correct as-is
-- [deploy-scripts-locations](deploy-scripts-locations.md) — Both servers use release-folder deploys since 2026-10-21 (SPPRO-5071): prodev hook per master push, proprod per release-YYMMDD tag; showplace-pro-activate rollback; old notes on update_showplace_pro, Node versions, prodev .env edits
-- [sail-container-uid-mismatch](sail-container-uid-mismatch.md) — Mass test failures writing storage/ = app container sail uid 1337; recreate via sail up
-- [accounts-table-future-spec](accounts-table-future-spec.md) — sppro.accounts + account_view are unused placeholders for a future spec; plan against sppro.account
-- [marketing-subscription-lists-pending](marketing-subscription-lists-pending.md) — Waiting on Justin; then attach marketing CSVs to SPPRO-4802/4803 via user-provided Jira token
-- [create-test-quotes-allowed](create-test-quotes-allowed.md) — May create new test quotes/orders on staging and local without asking; existing quotes still need OK
-- [prodev-tinker-breaks-cache-perms](prodev-tinker-breaks-cache-perms.md) — artisan/tinker on prodev as travisgerry leaves cache dirs www-data cannot write → staging 500s; fix with chgrp www-data
-- [jira-ticket-plain-language-section](jira-ticket-plain-language-section.md) — New Jira tickets need a plain-language section for non-programmers, not just the developer details
-- [qa-instructions-general-overview](qa-instructions-general-overview.md) — QA instructions = general overview of what to test, not exact step-by-step scripts
-- [production-patch-files](production-patch-files.md) — RETIRED 2026-10-21: prod deploys release-YYMMDD tags now, not patch files (history only)
-- [production-site-url](production-site-url.md) — Prod site is https://showplacepro.biz/ (not in repo); curl it to check live headers/cookies
-- [single-feature-flag-for-fixes](single-feature-flag-for-fixes.md) — Flag a fix with one FEATURE_<NAME>_ENABLED toggle, not the internal/all-users pair
-- [no-rovo-mcp](no-rovo-mcp.md) — Rovo MCP is gone; never call Atlassian_Rovo tools, use Atlassian_MCP tools for Jira/Confluence
-- [production-read-only-unless-approved](production-read-only-unless-approved.md) — Read prod freely; never change prod without the user's explicit OK
-- [livewire-nested-array-payload](livewire-nested-array-payload.md) — Big lists as arrays-of-arrays bloat Livewire snapshots (79→599 KB); use persisted computed instead
-- [sail-exec-runs-as-root](sail-exec-runs-as-root.md) — sail exec runs as root; tests run that way leave root-owned storage dirs → permission failures
-- [webdocs-dms-folders](webdocs-dms-folders.md) — Webdocs 80478CB5 = testing folder (staging, keep it); prod DMS folder is E5044028-3B0F-…
-- [untracking-files-deletes-on-deploy](untracking-files-deletes-on-deploy.md) — Untracking files in a commit deletes them on servers at deploy (reset --hard); back them up first
-- [server-sudo-changes-shad](server-sudo-changes-shad.md) — Sudo server changes: write the commands on the ticket; ask before reassigning to Shad Kaske (the user may handle it)
-- [no-parallel-tests](no-parallel-tests.md) — Never use `artisan test --parallel` (no ParaTest; exits 0 without running tests); run serially
-- [full-test-suite-save-output](full-test-suite-save-output.md) — Full suite ~8 min (1890 tests): run_in_background + log file, never `&` or pgrep watchers; OA… account-key collisions are a known flake
-- [jira-qa-docs-subtasks-sarah](jira-qa-docs-subtasks-sarah.md) — QA/doc tickets for an epic → Tasks under the epic for Sarah Kirchner, Triage; never add blocking links to the QA or docs tickets (user does it); API cannot delete issues/links
-- [livewire-flash-message-morph](livewire-flash-message-morph.md) — Conditional element as a bare sibling of Livewire children (flash msg, SPPRO-5270 saving box) → morph re-creates children, replays mount events / "Snapshot missing"; wrap in always-rendered div
-- [jira-comment-mentions](jira-comment-mentions.md) — @mention in Jira comments: HTML span data-type="mention" data-user-id; the <custom> read shape posts as literal text
-- [dms-backfill-lost-files-pending](dms-backfill-lost-files-pending.md) — SPPRO-4975: 88 DMS files deleted by the backfill; parked awaiting the user's choice of fix
-- [production-single-web-server](production-single-web-server.md) — Prod has one web server; files queue workers write to storage/app are servable without shared storage
-- [staging-email-redirect](staging-email-redirect.md) — Anything run on staging that would send email: redirect all recipients to gerrtrav@showplacewood.com
-- [tt-ticket-mirrors-sppro](tt-ticket-mirrors-sppro.md) — TT tickets mirror SPPRO ones; user closes TT (Done, id 41) once SPPRO goes to QA
-- [cso-production-server](cso-production-server.md) — Color Select Ordering prod = ssh `app` (swp-nginx-prod), /var/www/colorselectordering, manual git pull
-- [internal-screenshots-onedrive](internal-screenshots-onedrive.md) — Staging screenshots with dealer data go to OneDrive 1.Documentation/QA/<ticket>, not Jira (classifier blocks; M365 upload caps 1 MB)
-- [local-default-db-connection-dms](local-default-db-connection-dms.md) — Local default DB was dms (last DB_CONNECTION wins); switched to mysql-pro 2026-10-15 after moving migrations rows to sppro
-- [jira-default-assignee-space-admin](jira-default-assignee-space-admin.md) — No assignee given → assign to the space Access "Administrator" role holder (ask if several)
-- [crm-integration-vendor-unknown](crm-integration-vendor-unknown.md) — Outside-CRM import: requester is rep firm KBS New England (via Andrew Gilbert, skeptical); CRM vendor unknown; scope to rep accounts; 2026-10-26 BisTrack dealer wants its orders pushed into BisTrack
-- [sppro-update-type-required](sppro-update-type-required.md) — SPPRO creates need customfield_10051 Update Type (Release Update = 10022) except Sub-tasks (400); Administrators role via REST project/SPPRO/role
-- [frontier-config-sync-production-only](frontier-config-sync-production-only.md) — configuration_codes/segments Frontier sync stays production-only; reload staging/local by hand, never schedule it there
-- [confluence-showplace-pro-folder](confluence-showplace-pro-folder.md) — Confluence docs for this project go in the Showplace Pro space, no folder
-- [frontier-odbc-php85-ccsid](frontier-odbc-php85-ccsid.md) — PHP 8.5 ODBC returns NULL for Frontier CHAR values with NBSP etc.; CAST(... CCSID 1208) fixes
-- [worktree-test-setup](worktree-test-setup.md) — Worktree tests: vendor symlink silently runs MAIN app code; copy composer/autoload/phpunit, exec -u sail, LF copies for Pint
-- [release-tag-naming](release-tag-naming.md) — Prod release tags are release-YYMMDD, second same-day release -2; partial release pushes <sha>:master to proprod
-- [frontier-display-pricing-key-dd](frontier-display-pricing-key-dd.md) — Display pricing = "DD" on order OHP.OHPRKY (466DD), not account accmprky
-- [sail-tinker-script-stdin](sail-tinker-script-stdin.md) — Pipe tinker scripts on stdin; a host /tmp path argument hangs
-- [composer-laravel11-block-insecure](composer-laravel11-block-insecure.md) — On Laravel 11 plain composer update fails (block-insecure); targeted updates; symfony/console held <7.4 until Laravel 12
-- [atlassian-mcp-timeout-writes-apply](atlassian-mcp-timeout-writes-apply.md) — Timed-out Jira MCP writes may still apply; read back before retrying
-- [dealer-portal-sso](dealer-portal-sso.md) — SSO epic SPPRO-5106 (tasks 5108-5112); Electric Pulp vendor; miniOrange ENTERPRISE since 11-02 (SLO is Enterprise-only, back-channel only); 11-04 miniOrange answers (manual config, no discovery; support plans extra); keep showplacedealerportal.com pending Marketing Director
-- [commands-for-user-in-final-message](commands-for-user-in-final-message.md) — Commands the user must run go in the final reply; mid-turn text did not reach them
-- [sppro-ready-for-testing-means-passed](sppro-ready-for-testing-means-passed.md) — SPPRO "Ready For Testing" = passed QA; "Ready for QA" = still needs QA; Problem sub-tasks only go to Done
-- [release-announcement-email](release-announcement-email.md) — After each prod release: create Jira release release-YYMMDD + fixVersions; draft Outlook email (shipped + waiting on QA) To Sarah Kirchner, Mayas Knaizeh & Samantha Fodness, CC Andrew Gilbert
-- [staging-db-proxy-replica-lag](staging-db-proxy-replica-lag.md) — Staging AND prod DB hosts are ProxySQL; staging reads go to master since 2026-10-28 (SPPRO-5104 Phase 1), prod still splits reads to a lagging replica (pro-api too); SPPRO-2141/5195; how to query staging DB
-- [staging-debugbar-disabled](staging-debugbar-disabled.md) — Staging APP_DEBUG=true; Debugbar off via DEBUGBAR_ENABLED=false since 2026-10-22 (its JS froze big Livewire pages); block it locally when profiling
-- [prodev-hook-edit-blocked](prodev-hook-edit-blocked.md) — Auto mode blocks ssh edits of prodev post-receive and proprod shared .env even with chat OK; give the user a `!` command
-- [frontier-dmsfundprd-combined-dealers](frontier-dmsfundprd-combined-dealers.md) — Combined DMS dealers = Frontier DMSFUNDPRD.COMBINE_DEALERS (COMBI00001); DMSFUNDPRD has other DMS tables
-- [livewire-38-prod-404-rollback](livewire-38-prod-404-rollback.md) — prod Livewire 404s: partial release-261026-2 lacked SPPRO-3471 mod-key fix; release-261026-3 fixes; diff release vs master first
-- [legacy-site-retirement](legacy-site-retirement.md) — SPPRO-5144 legacy.showplacepro.biz retirement: file locations, shared docroot with proapi, user decisions, task keys 5145-5154
-- [shared-checkout-check-branch](shared-checkout-check-branch.md) — Other sessions share this checkout and switch branches; check current branch before rebase/merge
-- [users-email-stray-spaces](users-email-stray-spaces.md) — users.email can have trailing spaces; MariaDB matches them, so trim before keying PHP arrays by email
-- [catalog-2020-sharepoint-publish](catalog-2020-sharepoint-publish.md) — SPPRO-5162: staging publish of BL64 worked 11-03; for prod, queue:restart after the .env edit; 5178 cleanup needs OK
-- [confluence-tech-docs-lean-pass](confluence-tech-docs-lean-pass.md) — Confluence tech docs pass DONE 10-28 (page ids, ~/schema-export, SPPRO-5182..5188, 5199..5207); deeper-dive 6-session plan; all 6 sessions DONE 11-03 (S6 reference pages: config 695664641, permissions matrix 695402498, services 695238659, testing 695173125; SPPRO-5256)
-- [confluence-update-tech-docs-on-feature-change](confluence-update-tech-docs-on-feature-change.md) — Feature change → update docs/confluence/ markdown in the same branch; never edit those Confluence pages or publish yourself
-- [frontier-db2-driver-laravel13](frontier-db2-driver-laravel13.md) — BWI db2-driver abandoned, works only to Laravel 11 (crashes on 12: Grammar ctor); easi-power 13.0.x = Laravel 12, v14 = Laravel 13
-- [dms-balance-adjustment-1pct-direct-url](dms-balance-adjustment-1pct-direct-url.md) — 1% dealers have no Submit Request button; balance adjustments via /dms/create/{account}
-- [document-upload-test-deploy-hold](document-upload-test-deploy-hold.md) — Test site runs main since 2026-10-28 (hold superseded); DU-13 4e33cfb still not in main
-- [document-upload-tests-hit-frontier](document-upload-tests-hit-frontier.md) — document-upload tests ran migrate:fresh on real DB2 DOCUPLDEV (2026-10-27); never run them unless phpunit.xml forces sqlite
-- [update-pro-api-submodule-script](update-pro-api-submodule-script.md) — "Update the pro-api submodule" = run ./update-pro-api --push <KEY> (develop → docker-changes, keeps Sail DB changes)
-- [weathered-block-sppro-5208](weathered-block-sppro-5208.md) — SPPRO-5208: pro-api 4783f554 unblocked Weathered on all doors; temp prod patch incl. Sarah's door list changes
-- [nightwatch-comment-waf-block](nightwatch-comment-waf-block.md) — Nightwatch comments with /etc paths get Cloudflare-blocked; use plain prose, details on Jira
-- [prod-dns-via-tailscale](prod-dns-via-tailscale.md) — proprod DNS all via DERP-relayed Tailscale; ~20s stalls → Resolving timed out (mostly proapi); SPPRO-5212 hosts fix live 11-03
-- [pro-api-prod-patch-sppro-5195](pro-api-prod-patch-sppro-5195.md) — SPPRO-5195 lineConfigure patch live on prod 10-28, awaiting Jay develop commit; jaylee-owned pro-api files need sudo cp
-- [dms-year-end-zero-out](dms-year-end-zero-out.md) — SPPRO-5222 fix live in prod since release-261030 (10-30); 2025 request_details mismatch: user declined a ticket
-- [pint-changed-files-only](pint-changed-files-only.md) — Run Pint on changed files only, never dirs; stage by name; zsh no word-split
-- [scheduler-systemd-killmode](scheduler-systemd-killmode.md) — laravel-schedule.service oneshot KillMode=control-group kills runInBackground tasks; drop-in + flag on both servers; code live on prod since release-261030-2 (2026-11-02) (SPPRO-5205)
-- [species-check-pending-api](species-check-pending-api.md) — SPPRO-5193 species check merged, flag off on staging, waiting on Jay's SPPRO-5191; Confluence docs at go-live
-- [confluence-user-guide-plan](confluence-user-guide-plan.md) — Staff user guide planned 11-03 (plan page 695173148, space root, screenshots from local, Sarah reviews, 5 sessions); NOT started until the user says go
-- [user-agents-mirrored](user-agents-mirrored.md) — ~/.claude/agents kept in WSL and Windows; code-search (haiku) for read-only lookups
-- [quote-switching-permissions-flag](quote-switching-permissions-flag.md) — SPPRO-5186 quote switching by permission; flag on in prod since 2026-11-10 (targeted permission script, not seeders)
-- [resource-documents-private-plan](resource-documents-private-plan.md) — SPPRO-5249 plan posted 11-04 (comment 53607), NOT started; Linode volume kept, private disk root, quarantine orphans; catalogs follow-up SPPRO-5264
-- [rep-approval-dedupe-prod-pending](rep-approval-dedupe-prod-pending.md) — SPPRO-5267: run the duplicate rep-approval cleanup on PROD after release (a person runs it); staging done 11-05
-- [proprod-tinker-psysh-blocked](proprod-tinker-psysh-blocked.md) — tinker as www-data fails on proprod (psysh /var/www/.config); use a bootstrap PHP script via sudo -u www-data php8.2
-- [queue-attempts-tinyint-blocks-queue](queue-attempts-tinyint-blocks-queue.md) — Job released past 255 attempts blocks the database queue (jobs.attempts tinyint); check jobs table first when queued work stalls (SPPRO-5277)
-- [staging-typesense-reindex](staging-typesense-reindex.md) — Staging search fails on missing `embedding` = stale Typesense collections; rebuild parts/mods via scout:delete-index + import as www-data (~18 min)
-- [production-config-cached](production-config-cached.md) — Prod config cached since 2026-11-10; .env edits need config:cache + queue:restart; deploy hook does not re-cache
-- [du-finish-to-qa](du-finish-to-qa.md) — DU tickets to QA: land, push origin + `test` (staging), QA comment, assign Sarah Kirchner, transition In Review (no QA status)
-- [sawyer-dewitt-qa-tester](sawyer-dewitt-qa-tester.md) — Sawyer DeWitt = SPPRO QA tester, he/him; Jira accountId for mentions
-- [confluence-docs-repo-sync](confluence-docs-repo-sync.md) — SPPRO-5291: Confluence Technical Documentation tree (681377793) → repo markdown + publish script; also document-upload DU-118 (whole DU space) , colorselectordering CSO-83, kanban_ordering EVOX-905 and cdc-documenation CDCDOCS-143; own token now, service account via ITHD-3703 later
-- [mod-dialog-short-list-sppro-5298](mod-dialog-short-list-sppro-5298.md) — Empty Add Modification dialog = modSearchList <=50 mods (Longview 33); flag ModSearchForShortModListsFeature
+## Working rules
+- [commands-for-user-in-final-message](commands-for-user-in-final-message.md) — Commands the user must run go in the final reply
+- [shared-checkout-check-branch](shared-checkout-check-branch.md) — Other sessions share this checkout; check branch before rebase/merge
+- [production-read-only-unless-approved](production-read-only-unless-approved.md) — Read prod freely; change it only with explicit OK
+- [create-test-quotes-allowed](create-test-quotes-allowed.md) — New test quotes on staging/local OK; existing quotes need OK
+- [single-feature-flag-for-fixes](single-feature-flag-for-fixes.md) — Flag fixes with one FEATURE_<NAME>_ENABLED toggle
+- [prefer-permissions-over-roles](prefer-permissions-over-roles.md) — Gate access on Spatie permissions, not roles
+- [missing-field-check-typo-first](missing-field-check-typo-first.md) — Check on a missing field is likely a typo; fix, don't delete
+- [ec-internal-means-internal-tables](ec-internal-means-internal-tables.md) — EC "internal" = internal_* tables only
+- [confluence-update-tech-docs-on-feature-change](confluence-update-tech-docs-on-feature-change.md) — Update docs/confluence/ in the same branch; never publish
+- [confluence-showplace-pro-folder](confluence-showplace-pro-folder.md) — Confluence docs go in Showplace Pro space, no folder
+- [internal-screenshots-onedrive](internal-screenshots-onedrive.md) — Dealer-data screenshots → OneDrive QA/<ticket>, not Jira
+- [user-agents-mirrored](user-agents-mirrored.md) — ~/.claude/agents mirrored WSL↔Windows; code-search agent
+
+## Jira workflow
+- [jira-parking-lot-to-in-progress](jira-parking-lot-to-in-progress.md) — SPPRO/EC transition ids: start, to QA, close
+- [jira-finish-to-qa](jira-finish-to-qa.md) — SPPRO done: land, push prodev+origin, QA comment, Quality Audit
+- [du-finish-to-qa](du-finish-to-qa.md) — DU to QA: push origin+test, comment, Sarah, In Review
+- [ithd-finish-internal-qa-note](ithd-finish-internal-qa-note.md) — ITHD merged: stays In Progress, QA note
+- [ithd-draft-comments-only](ithd-draft-comments-only.md) — Never write to ITHD; give the user the comment text
+- [evox-backlog-to-in-progress](evox-backlog-to-in-progress.md) — EVOX: start only once approved; transition ids
+- [tt-ticket-mirrors-sppro](tt-ticket-mirrors-sppro.md) — TT mirrors SPPRO; user closes TT when SPPRO hits QA
+- [jira-comment-tone](jira-comment-tone.md) — ITHD comment closing phrase and tone details
+- [jira-comment-mentions](jira-comment-mentions.md) — How to @mention in Jira comments
+- [jira-ticket-plain-language-section](jira-ticket-plain-language-section.md) — New tickets need a plain-language section
+- [jira-qa-docs-subtasks-sarah](jira-qa-docs-subtasks-sarah.md) — Epic QA/doc tickets: Tasks for Sarah; no blocking links
+- [sppro-update-type-required](sppro-update-type-required.md) — SPPRO creates need Update Type custom field
+- [sppro-ready-for-testing-means-passed](sppro-ready-for-testing-means-passed.md) — "Ready For Testing" = passed QA
+- [qa-instructions-general-overview](qa-instructions-general-overview.md) — QA instructions: overview, not step scripts
+- [sawyer-dewitt-qa-tester](sawyer-dewitt-qa-tester.md) — SPPRO QA tester; accountId for mentions
+- [jira-mcp-assignee-accountid-object](jira-mcp-assignee-accountid-object.md) — editJiraIssue assignee must be {"accountId": …}
+- [atlassian-mcp-timeout-writes-apply](atlassian-mcp-timeout-writes-apply.md) — Timed-out Jira writes may apply; read back first
+- [server-sudo-changes-shad](server-sudo-changes-shad.md) — Sudo server changes: commands on ticket; ask before assigning Shad
+- [release-announcement-email](release-announcement-email.md) — After prod release: Jira release + fixVersions + email draft
+
+## Local dev and tests
+- [local-login-superadmin](local-login-superadmin.md) — Local app login for browser testing
+- [full-test-suite-save-output](full-test-suite-save-output.md) — Full suite ~8 min: background + log file; known flake
+- [no-parallel-tests](no-parallel-tests.md) — Never `artisan test --parallel`
+- [pint-changed-files-only](pint-changed-files-only.md) — Pint on changed files only; stage by name
+- [sail-container-uid-mismatch](sail-container-uid-mismatch.md) — Mass storage/ test failures = uid mismatch; sail up
+- [sail-exec-runs-as-root](sail-exec-runs-as-root.md) — sail exec runs as root → root-owned storage dirs
+- [sail-tinker-script-stdin](sail-tinker-script-stdin.md) — Pipe tinker scripts on stdin
+- [worktree-test-setup](worktree-test-setup.md) — Worktree tests: vendor symlink runs MAIN code; setup steps
+- [composer-laravel11-block-insecure](composer-laravel11-block-insecure.md) — Laravel 11 composer: targeted updates only
+- [update-pro-api-submodule-script](update-pro-api-submodule-script.md) — Update pro-api = ./update-pro-api --push <KEY>
+- [local-capacity-test-data](local-capacity-test-data.md) — Seeding capacity data locally
+- [untracking-files-deletes-on-deploy](untracking-files-deletes-on-deploy.md) — Untracking files deletes them on servers at deploy
+
+## Staging
+- [staging-remote-prodev](staging-remote-prodev.md) — "Push to staging" = `git push prodev master`
+- [staging-dealer-login](staging-dealer-login.md) — Staging dealer login; $STAGING_APP_PASSWORD
+- [staging-email-redirect](staging-email-redirect.md) — Email sent on staging → redirect to the user
+- [staging-db-proxy-replica-lag](staging-db-proxy-replica-lag.md) — ProxySQL read/replica lag; how to query staging DB
+- [staging-debugbar-disabled](staging-debugbar-disabled.md) — Debugbar off on staging; block it when profiling
+- [staging-typesense-reindex](staging-typesense-reindex.md) — Missing `embedding` = stale Typesense; reindex steps
+- [staging-pro-api-differs-from-submodule](staging-pro-api-differs-from-submodule.md) — Staging pro-api may differ; md5-compare
+- [staging-ec-database-split](staging-ec-database-split.md) — Staging SPPRO reads EC DB on another host
+- [prodev-tinker-breaks-cache-perms](prodev-tinker-breaks-cache-perms.md) — Tinker on prodev breaks cache perms → 500s; chgrp fix
+- [prodev-hook-edit-blocked](prodev-hook-edit-blocked.md) — Server hook/.env edits blocked; give a `!` command
+
+## Production and deploys
+- [production-site-url](production-site-url.md) — Prod URL for header/cookie checks
+- [production-readonly-db](production-readonly-db.md) — Prod read-only DB access details
+- [deploy-scripts-locations](deploy-scripts-locations.md) — Release-folder deploys on both servers; rollback
+- [release-tag-naming](release-tag-naming.md) — release-YYMMDD tags; partial releases
+- [livewire-38-prod-404-rollback](livewire-38-prod-404-rollback.md) — Partial release missed a fix → 404s; diff release vs master
+- [blade-compile-race-after-activation](blade-compile-race-after-activation.md) — RootTagMissing after release = Blade compile race
+- [production-config-cached](production-config-cached.md) — Prod .env edits need config:cache + queue:restart
+- [prod-workers-fatal-config-cache-perms](prod-workers-fatal-config-cache-perms.md) — Workers FATAL from unreadable config cache; user restarts
+- [proprod-tinker-psysh-blocked](proprod-tinker-psysh-blocked.md) — No tinker on proprod; run a bootstrap script instead
+- [production-single-web-server](production-single-web-server.md) — One prod web server; storage/app servable
+- [production-log-rotation](production-log-rotation.md) — How prod logs rotate
+- [prod-monthly-mariadb-restart](prod-monthly-mariadb-restart.md) — Monthly MariaDB restart cron; ignore related Nightwatch
+- [prod-dns-via-tailscale](prod-dns-via-tailscale.md) — Prod DNS stalls via Tailscale; hosts fix
+- [scheduler-systemd-killmode](scheduler-systemd-killmode.md) — Scheduler KillMode kills background tasks; drop-in fix
+- [queue-attempts-tinyint-blocks-queue](queue-attempts-tinyint-blocks-queue.md) — Stalled queue: check jobs.attempts > 255 first
+- [nightwatch-comment-waf-block](nightwatch-comment-waf-block.md) — Nightwatch comments with /etc paths get blocked
+- [no-smtp-relay-fallback](no-smtp-relay-fallback.md) — No SMTP route from servers; no Graph→SMTP failover
+- [msgraph-cert-production-only](msgraph-cert-production-only.md) — Graph certificates per server; local uses secret
+- [graph-outage-failed-mail-triage](graph-outage-failed-mail-triage.md) — How to triage failed mail after a Graph outage
+- [frontier-config-sync-production-only](frontier-config-sync-production-only.md) — Config codes Frontier sync is prod-only
+- [kanban-prod-one-off-test-email](kanban-prod-one-off-test-email.md) — Kanban prod test email: PHP script over ssh, own user
+
+## Code and data gotchas
+- [quote-open-refreshes-pricing](quote-open-refreshes-pricing.md) — Opening a quote reprices it; editing job info locks it
+- [order-amount-columns-exclusive](order-amount-columns-exclusive.md) — quote_amount XOR order_amount; totalAmount() fine
+- [users-email-stray-spaces](users-email-stray-spaces.md) — users.email may have trailing spaces; trim
+- [accounts-table-future-spec](accounts-table-future-spec.md) — sppro.accounts unused; plan against sppro.account
+- [livewire-nested-array-payload](livewire-nested-array-payload.md) — Big nested arrays bloat snapshots; use computed
+- [livewire-flash-message-morph](livewire-flash-message-morph.md) — Conditional sibling of Livewire children → wrap in div
+- [livewire4-blur-and-alpine-sdk-proxy](livewire4-blur-and-alpine-sdk-proxy.md) — Use `.live.blur`; keep SDK objects out of Alpine
+- [alpine-init-undeclared-props-shared](alpine-init-undeclared-props-shared.md) — Declare Alpine props in x-data, not init()
+- [frontier-entered-date-pricing](frontier-entered-date-pricing.md) — OHP entered date drives pricing; how to encode
+- [frontier-display-pricing-key-dd](frontier-display-pricing-key-dd.md) — Display pricing key = "DD" on OHP.OHPRKY
+- [frontier-odbc-php85-ccsid](frontier-odbc-php85-ccsid.md) — PHP 8.5 ODBC NULL chars; CAST CCSID 1208
+- [frontier-dmsfundprd-combined-dealers](frontier-dmsfundprd-combined-dealers.md) — Combined DMS dealers table in Frontier
+- [frontier-db2-driver-laravel13](frontier-db2-driver-laravel13.md) — DB2 driver options by Laravel version
+- [design-services-owner-megan-hanson](design-services-owner-megan-hanson.md) — Megan Hanson runs Design Services; cdcdocs notices go to her
+- [webdocs-dms-folders](webdocs-dms-folders.md) — Webdocs testing vs prod DMS folder ids
+- [dms-balance-adjustment-1pct-direct-url](dms-balance-adjustment-1pct-direct-url.md) — 1% dealers: balance adjustments via direct URL
+- [dms-year-end-zero-out](dms-year-end-zero-out.md) — Year-end DMS zero-out command (next run 2027-01-01)
+- [mod-dialog-short-list-sppro-5298](mod-dialog-short-list-sppro-5298.md) — Empty Add Modification dialog causes; icpip rows
+- [globals-exit-double-reprice-sppro-5321](globals-exit-double-reprice-sppro-5321.md) — Save and Continue slowness causes
+
+## Open work and pending items
+- [rep-approval-dedupe-prod-pending](rep-approval-dedupe-prod-pending.md) — SPPRO-5267: prod rep-approval cleanup pending
+- [dms-backfill-lost-files-pending](dms-backfill-lost-files-pending.md) — SPPRO-4975: 88 lost DMS files; awaiting user's fix choice
+- [marketing-subscription-lists-pending](marketing-subscription-lists-pending.md) — SPPRO-4802/4803 waiting on Justin's CSVs
+- [species-check-pending-api](species-check-pending-api.md) — SPPRO-5193 waits on SPPRO-5191; flag off
+- [dms-2027-staging-year-and-prod-flag](dms-2027-staging-year-and-prod-flag.md) — SPPRO-5399: staging DMS year set to 2027; prod flag on by Jan 1
+- [sppro-5232-flags-wait-for-4180](sppro-5232-flags-wait-for-4180.md) — SPPRO-5232 flags stay off until epic 4180
+- [resource-documents-private-plan](resource-documents-private-plan.md) — SPPRO-5249 live; release 2 removes public fallback
+- [catalog-2020-private-sppro-5264](catalog-2020-private-sppro-5264.md) — SPPRO-5264 live; delete backup later
+- [catalog-2020-sharepoint-publish](catalog-2020-sharepoint-publish.md) — SPPRO-5162 prod publish steps; 5178 cleanup needs OK
+- [tailwind-3-baseline-onedrive](tailwind-3-baseline-onedrive.md) — SPPRO-4683 live; Phase 4 + epic open
+- [quote-switching-permissions-flag](quote-switching-permissions-flag.md) — SPPRO-5186 quote switching flag on in prod
+- [pro-api-prod-patch-sppro-5195](pro-api-prod-patch-sppro-5195.md) — SPPRO-5195 prod pro-api patch; awaits Jay's commit
+- [weathered-block-sppro-5208](weathered-block-sppro-5208.md) — SPPRO-5208 Weathered pro-api patch details
+- [dealer-portal-sso](dealer-portal-sso.md) — SSO epic SPPRO-5106: vendor, miniOrange, domain status
+- [legacy-site-retirement](legacy-site-retirement.md) — SPPRO-5144 legacy site retirement notes
+- [crm-integration-vendor-unknown](crm-integration-vendor-unknown.md) — Outside-CRM / BisTrack import requests
+- [confluence-docs-repo-sync](confluence-docs-repo-sync.md) — SPPRO-5291 Confluence↔repo markdown sync across repos
+- [confluence-tech-docs-lean-pass](confluence-tech-docs-lean-pass.md) — Tech docs passes done; page ids
+- [confluence-user-guide-plan](confluence-user-guide-plan.md) — Staff user guide planned; not started until user says go
+- [onbear-prod-atomic-switch-scheduled](onbear-prod-atomic-switch-scheduled.md) — onbear on atomic deploys (test + prod since 11-23); release via release-YYYY.MM.DD tag to prod; Jaron DeWit is the business contact
+- [document-upload-test-deploy-hold](document-upload-test-deploy-hold.md) — DU test site runs main; DU-13 done, nothing left to merge
+- [document-upload-tests-hit-frontier](document-upload-tests-hit-frontier.md) — DU tests hit real DB2; don't run unless sqlite
+- [qualityaudit-php85-prod-pending](qualityaudit-php85-prod-pending.md) — QA app on 8.5 + atomic on test and prod (2026-11-24); release by tag
+- [cso-production-server](cso-production-server.md) — CSO prod deploy via release tags to `prod`
+- [wmu-7-plain-php-script](wmu-7-plain-php-script.md) — Webdocs Meta Updater: prod-only deploy
+- [smtp-relay-self-signed-starttls](smtp-relay-self-signed-starttls.md) — SMTP relay cert self-signed; kanban MAIL_AUTO_TLS=false
+- [ec-admin-changes-in-both-repos](ec-admin-changes-in-both-repos.md) — EC admin changes go in both repos
+- [ec-tests-use-testing-db](ec-tests-use-testing-db.md) — EC tests wipe DB; use testing DB override
+- [dms-2pct-close-2026-sppro-5407](dms-2pct-close-2026-sppro-5407.md) — SPPRO-5407 live (release-261130, partial); prod closes DMS 2% 12/4 23:59 CT
+- [env-grep-exact-names](env-grep-exact-names.md) — Grep exact .env names; a prefix leaked DMS_PASSWORD
+- [prod-flags-release-261201](prod-flags-release-261201.md) — Flags on after 261201; read-only open internal; impersonation on (perms 253 + 254 quote editing)
+- [evo-export-numeric-sort-pending](evo-export-numeric-sort-pending.md) — SPPRO-5425/EC-79 in QA; prod import runs in EC app; ec-sync wipes SPPRO copy
+- [shipping-contact-fields-sppro-5427](shipping-contact-fields-sppro-5427.md) — 5429 in QA (E.164, flag staging-only); 5428 modal saves to any account address incl. Default
+- [linelog-reason-codes-evox-938](linelog-reason-codes-evox-938.md) — EVOX-938: release-261203 partial tagged; prod grant script in proprod ~; merge -s ours before next full release

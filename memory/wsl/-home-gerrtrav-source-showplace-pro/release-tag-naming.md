@@ -8,6 +8,8 @@ metadata:
   modified: 2026-10-20T20:08:36.524Z
 ---
 
+Gotchas (2026-11-18): never name a local branch the same as the tag (ambiguous refspec), and in zsh write "${sha}:refs/..." — "$sha:r" is a zsh modifier.
+
 Name production release tags `release-YYMMDD` (e.g. `release-261020` for 2026-10-20). The shared prod post-receive hook on `app` (swp-nginx-prod, `/srv/git/hooks/post-receive-prod`) only deploys when a `release-*` tag is pushed together with the branch: `git push prod main release-YYMMDD`. Pushing the branch alone updates the bare repo but deploys nothing. Also push the tag to origin.
 
 **Why:** the user stated this convention when releasing kanban_ordering EVOX-730 on 2026-10-20; the hook's own comment shows `release-2026.10.19`, which is not the convention.

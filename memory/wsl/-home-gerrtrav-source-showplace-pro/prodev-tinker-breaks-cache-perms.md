@@ -23,3 +23,5 @@ Deploy hooks never run seeders (2026-11-02, SPPRO-5250): a permission added to P
 Seeders without sudo (2026-11-03, SPPRO-5170): `sg www-data -c "umask 002; CACHE_STORE=array php8.5 artisan db:seed --class=... --force"` works. The array cache makes the seeders read permissions from the DB instead of the stale www-data-owned file cache, so the grants land correctly. The app's own spatie cache file (storage/framework/cache/data/85/5f/855f…) can't be deleted that way and expires 24h after it was written; check its mtime to tell the user when the app will see the change.
 
 Verifying grants in tinker (2026-11-03, SPPRO-5186): use `App\Models\Role`, not `Spatie\Permission\Models\Role` (that one hits the default `dms` connection: "dms.roles doesn't exist"). scp a script and pipe it: `CACHE_STORE=array php8.5 artisan tinker < /tmp/x.php`.
+
+Piped tinker scripts must not start with `use Illuminate\Support\Facades\DB;`: tinker already aliases DB, so the script dies with "Cannot use ... as DB because the name is already in use" and nothing runs. Grep output for markers would hide that, so tail the output and read back with a SELECT (2026-11-18, SPPRO-288 staging cleanup).

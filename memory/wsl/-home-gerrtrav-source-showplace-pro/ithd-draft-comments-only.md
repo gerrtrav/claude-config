@@ -19,3 +19,5 @@ Status changes count as writes too. When the user asks to "mark it done" on an I
 **How to apply:** For "update the ticket", "post QA steps" or anything similar on an ITHD-* key, output the text in the reply. This overrides the posting step in [[ithd-finish-internal-qa-note]].
 
 2026-10-26: on ITHD-3479 the user approved posting directly ("you can post the list as a table", then "add this list to ithd-3479 as a table"); comments 52831, 52834. An explicit "add/post to ITHD-xxxx" is an OK to post; a vaguer "update the ticket" still means draft.
+
+2026-11-30: on ITHD-3875 the user asked "update the original ticket and mark it as done"; after confirming the exact public text via a question, I posted it (comment 55401) and resolved it (761, Done). Confirming the text first is the pattern for such requests.

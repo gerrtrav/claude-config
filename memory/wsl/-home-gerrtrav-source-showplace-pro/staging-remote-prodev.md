@@ -15,3 +15,7 @@ Pushing is normally the user's job (see [[git-workflow-preferences]]). Only push
 The user confirmed on 2026-10-05 that "dev" means prodev too (they said "push to master and dev"), and asked for this to be written into AGENTS.md and `.github/copilot-instructions.md` for all agents. Ignore the stale `develop` branch on prodev (last commit Feb 2025).
 
 The deployed dev/staging site is https://pro-staging.showplacewood.com/ (user gave this on 2026-10-05; use it as `APP_URL` when browser-testing on dev).
+
+Prodev can be AHEAD of origin (2026-11-17, SPPRO-5290): Tyler (milltyle) pushed SPPRO-4676 (e2629dfb0) to prodev only, so `git push prodev master` was rejected non-fast-forward after origin succeeded. Don't push a teammate's prodev-only commit to origin or force-push over it; ask the user. Fetch BOTH remotes and compare `master..prodev/master` before pushing anything.
+
+Resolved later on 2026-11-17 (SPPRO-5315): origin had the SPPRO-5290 commits, prodev had Tyler's e2629dfb0, so they had diverged. Rebasing onto prodev/master would have rewritten the 5290 commits already on origin, so I undid it. The user chose to **merge prodev/master into local master** (one merge commit) and fast-forward push prodev. Nothing was rewritten, and origin gets Tyler's commit on the next origin push. Offer this option first when the remotes diverge.

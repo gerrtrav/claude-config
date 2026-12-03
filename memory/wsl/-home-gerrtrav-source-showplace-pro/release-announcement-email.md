@@ -39,3 +39,9 @@ site 200, no new errors, workers restarted). Give the user the draft link; they 
 [[release-tag-naming]], [[deploy-scripts-locations]].
 
 Backfill 2026-10-30: every release tag now has a Jira version (release-261021 = 10179, 261026-3/-4/-5 = 10180-10182). release-261021's range starts at aad233130 (what prod ran before the tagged cutover); older commits shipped before versions existed and get none. For partial releases, the master originals of cherry-picks land again in the next full tag: skip commits whose subject matches a cherry-pick already in a partial tag. A ticket can carry several release versions.
+
+Formatting (2026-11-25, release-261125): `outlook_send_draft` refused a draft with `<h3>` section headings and curly-free double quotes in a list item ("body_safehtml_mismatch"). Rebuilt with `<p><b>` headings, `<i>` subheadings and no quotes, it sent. Use that format from the start if the user asks me to send.
+
+Recipients depend on who the release affects (2026-12-03, release-261203, EVOX-938 downtime log only): the user removed Samantha Fodness because it didn't impact her department. For a release that touches only one area, ask or trim the list to the departments it affects.
+
+Send failure (2026-12-03): the draft had no quotes but `outlook_send_draft` still refused it ("body_safehtml_mismatch") after the user had opened and edited it in Outlook (Outlook added `elementToProof` styles and `OWAAutoLink` ids to links) and the body had an apostrophe. Rewriting the body clean (plain `<p>`, `<ul>`, `<a href>`, no apostrophes) with `outlook_update_draft` (body only, so the user's recipient changes stay) let it send. Read the draft with read_resource first to keep the user's edits.

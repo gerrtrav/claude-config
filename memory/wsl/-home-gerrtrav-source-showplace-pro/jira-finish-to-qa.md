@@ -167,3 +167,46 @@ Bug SPPRO-5298 (2026-11-11): "Send to QA" (491) from In Progress → Ready for Q
 Bug SPPRO-5296 (2026-11-11, entered via 651 → 721 → 181): "Ready for QA" (491) → Ready for QA; stayed assigned to the user. Staging flag FEATURE_METAL_DOOR_REPRICE_ENABLED appended to shared .env (backup ~/env.bak-SPPRO-5296).
 
 Bug SPPRO-5297 (2026-11-11, entered via 651 → 721 → 181): "Ready for QA" (491) → Ready for QA; stayed assigned to the user. Staging flag FEATURE_METAL_DOOR_DELETE_CONFIRM_ENABLED appended to shared .env (backup ~/env.bak-SPPRO-5297). TT-908/TT-910 mirror it.
+
+Bug SPPRO-5301 (2026-11-12, supervisor startretries, config-only): 651 → 721 → 181 to start; user chose Done over QA when asked; In Progress → Done (591) with a developer comment. The prodev deploy hook's activate step ran supervisorctl reread/update itself, so no manual server step was needed (same on proprod per its activate script).
+
+Bug SPPRO-5090 (2026-11-12, round 2 after QA Problem): from Problem, "Start Work" (181) is now rejected; only 4/591/11/12 are offered. Used 4 (Parking Lot) → 651 → 721 → 181 to reach In Progress, then "Ready for QA" (491) after pushing; stayed assigned to the user.
+
+Task SPPRO-5305 (2026-11-12, Parking Lot → id 3): "Send to QA" (851) → Ready for QA; stayed assigned to the user. QA comment 54433 includes an M365 outage note (EX1550543) and the prod steps.
+
+Bug SPPRO-5304 (2026-11-12/13, entered via 651 → 721 → 181 over REST while the MCP connector was down): "Send to QA" (491) → Ready for QA; stayed assigned to the user. Staging flag FEATURE_QUEUED_PASSWORD_RESET_ENABLED appended to shared .env (backup ~/env.bak-SPPRO-5304).
+
+Bug SPPRO-5311 (2026-11-13, entered via 651 → 721 → 181 over REST): "Send to QA" (491) → Ready for QA; stayed assigned to the user. QA comment 54492 @mentioned Sawyer (ADF mention node over REST).
+
+Task SPPRO-4548 (2026-11-17, retest request from Problem, no code change): on Tasks, Problem's "QA Test Again" is id 801 (id 11 is rejected; 11 is the Bug id). Posted a retest comment @mentioning Sarah, then 801 → Ready for QA; stayed assigned to the user.
+
+Bug SPPRO-5298 (2026-11-17, retest request from Problem after a data fix, no code change): retest comment @mentioning Sarah, then "QA Test Again" (id 11) → Ready for QA; stayed assigned to the user.
+
+Bug SPPRO-5315 (2026-11-17, entered via 651 → 721 → 181): "Ready for QA" (491) → Ready for QA; stayed assigned to the user. QA comment 54659 @mentioned Sawyer. Staging flag FEATURE_UNSET_PASSWORD_LOGIN_MESSAGE_ENABLED appended to shared .env (backup ~/env.bak-SPPRO-5315); config:show via sg www-data confirmed true.
+
+Bug SPPRO-5312 (2026-11-17, entered via 651 → 721 → 181): "Ready for QA" (491) → Ready for QA; stayed assigned to the user. QA comment 54662 @mentioned Sawyer. Staging flag FEATURE_UPLOAD_FILE_NAME_LENGTH_CHECK_ENABLED appended to shared .env (backup ~/env.bak-SPPRO-5312); config:show via sg www-data confirmed true. origin had a new commit from another session, so master was rebased onto origin/master before pushing origin then prodev.
+Bug SPPRO-5264 (2026-11-17, entered via 651 → 721 → 181): "Ready for QA" (491) → Ready for QA; stayed assigned to the user. QA comment 54670 @mentioned Sawyer; staging folder move + flag done before posting.
+Bug SPPRO-5223 (2026-11-17, entered via 651 → 721 → 181): "Ready for QA" (491) → Ready for QA; stayed assigned to the user. QA comment 54693 @mentioned Sawyer. Staging flag FEATURE_DMS_APPROVAL_RULES_ENABLED appended to shared .env (backup ~/env.bak-SPPRO-5223); config:show via sg www-data confirmed true. origin had SPPRO-5308 from another session; rebased, reran affected tests, pushed origin then prodev.
+Bug SPPRO-5223 (2026-11-18, round 2 after QA Problem: Move Funds cents spacing): 4 → 651 → 721 → 181 to In Progress, then "Ready for QA" (491) → Ready for QA; retest comment 54770 @mentioned Sawyer; stayed assigned to the user.
+Story SPPRO-4684 (2026-11-18, round 2 after QA Problem, Customer Notes alignment): on Stories, Problem offers "QA Test Again" id 801 (same as Tasks) → Ready for QA, no detour; retest comment 54785 @mentioned Sawyer; stayed assigned to Sawyer.
+Improvement SPPRO-288 (2026-11-18, round 2 after QA Problem, excluded dealers could still enroll): Problem offers "QA Test Again" id 801 on Improvements too (11 is Bug only) → Ready for QA; retest comment 54809 @mentioned Sawyer; stayed assigned to Sawyer. Staging TD4445 2027 test enrollment (dms_enrollments 5961, selections 388) cleanup statement given to the user to run.
+
+Bug SPPRO-5322 (2026-11-18, entered via 651 → 721 → 181): "Ready for QA" (491) → Ready for QA; stayed assigned to the user. Lesson: special characters (EN SPACE etc.) typed into an MCP comment body arrive as plain ASCII spaces, so don't give testers a "copy this" sample of invisible characters; tell them to copy from a real PDF/email.
+
+Story SPPRO-4687 (2026-11-18, Tailwind 3 Phase 3): "Send to QA" (851) from In Progress → Ready for QA; stayed unassigned. QA comment 54862 @mentioned Sawyer. Pushed origin after prodev (the user asked for staging first).
+
+Bug SPPRO-5338 (2026-11-19, entered via 651 → 721 → 181): "Ready for QA" (491) → Ready for QA; stayed assigned to the user. QA comment 54920 @mentioned Sawyer. TT-935 mirrors it.
+
+Bug SPPRO-4682 (2026-11-24, round 2 after QA Problem: DMS wizard stray "{", Cancel, Enroll/Done labels): 4 → 651 → 721 → 181, then "Ready for QA" (491) → Ready for QA; retest comment 55262 @mentioned Sawyer; stayed assigned to Sarah Kirchner. TT-951 mirrors it.
+
+Task SPPRO-3118 (2026-12-01, address autocomplete + PO Box block): "Send to QA" (851) → Ready for QA; QA comment 55529 @mentioned Sawyer; the user then asked to assign it to Sawyer (editJiraIssue assignee accountId). Staging PO Box flag appended to shared .env (backup ~/env.bak-SPPRO-3118). Two TT mirrors (TT-838, TT-842) → Done (41).
+
+Task SPPRO-5330 (2026-12-01, Parking Lot → id 3): "Send to QA" (851) → Ready for QA; stayed assigned to the user. QA comment 55544 @mentioned Sawyer. Add-only index migration ran via the prodev deploy hook ("Running migrations."). TT-931 mirrors it.
+SPPRO-5330 had sub-tasks 5331/5332 that the compact getJiraIssue view did not show; I only found them via the TT description after QA. When starting a ticket, check for sub-tasks with JQL `parent = KEY` (and move them to In Progress with the parent). Closed them after QA hand-off: To Do → "Start Work" (5) → Done (3).
+
+Task SPPRO-5330 (2026-12-01, QA bounced it to Problem): Problem offered "QA Test Again" (id 801) straight to Ready for QA, so no 4 → 651 → 721 → 181 round trip was needed after the fix was pushed; check for 801 first. Stayed assigned to the user.
+
+Task SPPRO-3118 (2026-12-01, round 2 after QA Problem): Problem → "In Progress (1)" id 3, then from In Progress "Send to QA" (851) → Ready for QA; retest comment 55632 @mentioned Sawyer; stayed assigned to Sawyer. The user chose to keep military (APO/FPO/DPO, PSC/CMR/Unit Box) addresses blocked by PoBoxDetector, even though Mayas had asked to drop them.
+Improvement SPPRO-3548 (2026-12-03, round 3 after QA Problem: DMS approval display fixes): Problem → id 3, then "Send to QA" (851) → Ready for QA; QA comment 55820 @mentioned Sawyer; stayed assigned to the user. TT-971 → Done (41).
+
+Task SPPRO-5409 (2026-12-03, Parking Lot → id 3): "Send to QA" (851) → Ready for QA; stayed assigned to the user. QA comment 55845 @mentioned Sawyer. TT-964 → Done (41).

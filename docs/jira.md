@@ -12,6 +12,12 @@ Read when falling back to the REST API, posting a comment, or creating tickets.
   it passes" rather than claiming the change is already tested or ready for release. Exception: if the change was
   already deployed to production in the same session, leave that closing line off. For tickets in any other
   project, write the summary developer-facing (implementation details, file references, etc. are fine).
+- ITHD tickets accept internal notes (agent-only, hidden from the reporter): use `addOrEditJiraIssueComment` with
+  `jsmCommentType: "internalNote"`. Don't use `commentVisibility` for this; on a service desk project a group/role
+  restricted comment is still customer-visible. Confirm with `listJiraIssueComments` (internal shows
+  `jsdPublic: false`). REST fallback: `POST /rest/servicedeskapi/request/{key}/comment` with
+  `{"body": "...", "public": false}`. Keep internal notes plain-language like other ITHD comments, but leave off the
+  QA closing line when the note isn't a change summary.
 - When creating Jira tickets, organize the work in three levels:
   - Epic = one main feature (for example, Profile Management).
   - Tasks = the main, testable parts of that feature (for example, the registration screen, the user registration
