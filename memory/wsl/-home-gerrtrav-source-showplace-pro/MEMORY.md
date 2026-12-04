@@ -104,7 +104,7 @@
 - [globals-exit-double-reprice-sppro-5321](globals-exit-double-reprice-sppro-5321.md) — Save and Continue slowness causes
 
 ## Open work and pending items
-- [rep-approval-dedupe-prod-pending](rep-approval-dedupe-prod-pending.md) — SPPRO-5267: prod rep-approval cleanup pending
+- [rep-approval-dedupe-prod-pending](rep-approval-dedupe-prod-pending.md) — SPPRO-5267 rep-approval cleanup done on prod 2026-12-03
 - [dms-backfill-lost-files-pending](dms-backfill-lost-files-pending.md) — SPPRO-4975: 88 lost DMS files; awaiting user's fix choice
 - [marketing-subscription-lists-pending](marketing-subscription-lists-pending.md) — SPPRO-4802/4803 waiting on Justin's CSVs
 - [species-check-pending-api](species-check-pending-api.md) — SPPRO-5193 waits on SPPRO-5191; flag off
@@ -138,3 +138,6 @@
 - [evo-export-numeric-sort-pending](evo-export-numeric-sort-pending.md) — SPPRO-5425/EC-79 in QA; prod import runs in EC app; ec-sync wipes SPPRO copy
 - [shipping-contact-fields-sppro-5427](shipping-contact-fields-sppro-5427.md) — 5429 in QA (E.164, flag staging-only); 5428 modal saves to any account address incl. Default
 - [linelog-reason-codes-evox-938](linelog-reason-codes-evox-938.md) — EVOX-938: release-261203 partial tagged; prod grant script in proprod ~; merge -s ours before next full release
+- [dms-submission-details-sppro-5437](dms-submission-details-sppro-5437.md) — SPPRO-5437 in QA; flag on staging only; voucher audits unflagged
+- [ec-lookup-only-cutover-plan](ec-lookup-only-cutover-plan.md) — EC editing → SPPRO-5410 section page (docs/SPPRO-5410-plan.md); EC app unchanged
+- [dark-mode-epic-sppro-4709](dark-mode-epic-sppro-4709.md) — SPPRO-4709 tickets, decisions, html.dark; Tasks 1+2 landed; Task 2 pushed, flags on staging; Task 3 (5471) landed + on staging, awaiting design sign-off; Task 4 (5472) in progress in worktree

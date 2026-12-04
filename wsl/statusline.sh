@@ -2,10 +2,11 @@
 #
 # Claude Code status line (same file in WSL and Windows Git Bash; uses jq when installed):
 #   user@host:~/path (branch*↑1↓2) SPPRO-1234 [Model] +120/-34
-#   ctx ▋░░░░░░░ NN% (used/size)   5h ███▍░░░░ NN%   wk █▏░░░░░░ NN%
+#   ctx ▋░░░░░░░ NN% (used/size)   5h ███▍░░░░ NN% 2h15m   wk █▏░░░░░░ NN% 3d4h
 #
 # - Bars: green < 50%, yellow < 80%, red >= 80%. When the payload has no rate limits yet
 #   (e.g. right after /clear), the last known values are reused until their reset time passes.
+# - The time after each limit's percentage is how long until it resets (Nm under an hour, NhMm under a day, NdNh beyond).
 # - Branch is red with ⚠ on master/main (no code changes there without permission).
 # - * = uncommitted changes, ↑/↓ = commits ahead of/behind upstream.
 # - Jira key (SPPRO-, EC-, ITHD-, ...) is pulled from the branch name.
@@ -31,10 +32,20 @@ if command -v jq >/dev/null 2>&1 && [[ -z $STATUSLINE_NO_JQ ]]; then
     ] | map(tostring) | join("\u001f")' <<< "$input")
 else
     # No jq (Windows Git Bash): pull the few values we need out with grep/sed.
-    flat=$(tr -d '\r\n' <<< "$input")
+    # Drop whitespace outside strings so the patterns below match compact and pretty JSON alike.
+    flat=$(tr -d '\r\n' <<< "$input" | awk '{
+        out = ""; q = 0
+        for (i = 1; i <= length($0); i++) {
+            c = substr($0, i, 1)
+            if (q) { out = out c; if (c == "\\") { i++; out = out substr($0, i, 1) } else if (c == "\"") q = 0 }
+            else if (c == "\"") { q = 1; out = out c }
+            else if (c != " " && c != "\t") out = out c
+        }
+        print out
+    }')
     obj() { grep -o "\"$1\":{[^{}]*}" <<< "${2:-$flat}" | head -n 1; }   # innermost-level object
     num() { grep -o "\"$1\":[0-9.]*" <<< "$2" | head -n 1 | cut -d: -f2; }
-    str() { grep -o "\"$1\":\"\\([^\"\\\\]\\|\\\\.\\)*\"" <<< "$2" | head -n 1 | sed 's/^"[^"]*":"//; s/"$//; s/\\\\\\\\/\\\\/g'; }
+    str() { grep -o "\"$1\":\"\\([^\"\\\\]\\|\\\\.\\)*\"" <<< "$2" | head -n 1 | sed 's/^"[^"]*":"//; s/"$//; s/\\"/"/g; s/\\\\/\\/g'; }
     ctx=$(obj context_window "$(sed 's/"current_usage":{[^{}]*}//' <<< "$flat")")
     workspace=$(obj workspace "$(sed 's/"added_dirs":\[[^]]*\]//; s/"repo":{[^{}]*}//' <<< "$flat")")
     cost=$(obj cost) five_obj=$(obj five_hour) week_obj=$(obj seven_day)
@@ -46,6 +57,11 @@ else
         "$(num total_lines_added "$cost")" "$(num total_lines_removed "$cost")")
 fi
 IFS=$'\x1f' read -r cwd model used tokens size five five_reset week week_reset added removed <<< "$fields"
+
+# Claude Code sends the model's full window as context_window_size (1M) but works out used_percentage
+# against a smaller working limit (400k), so show that limit. STATUSLINE_CONTEXT_LIMIT overrides it.
+ctx_limit=${STATUSLINE_CONTEXT_LIMIT:-400000}
+[[ $size =~ ^[0-9]+$ && $size -gt $ctx_limit ]] && size=$ctx_limit
 
 # Windows: C:\Users\me\... -> /c/Users/me/... so the ~ shortening matches $HOME.
 [[ $cwd == [A-Za-z]:\\* ]] && command -v cygpath >/dev/null 2>&1 && cwd=$(cygpath -u "$cwd")
@@ -81,6 +97,19 @@ bar() {
         e = ""; for (i = cells; i < w; i++) e = e "░"
         printf "\033[%sm%s\033[90m%s\033[0m %.0f%%", color, s, e, p
     }'
+}
+
+# resets_in EPOCH: time left before EPOCH, e.g. 45m, 2h15m, 3d4h (empty if unknown or passed).
+resets_in() {
+    [[ $1 =~ ^[0-9]+$ ]] || return
+    local left=$(($1 - now))
+    ((left > 0)) || return
+    local d=$((left / 86400)) h=$((left % 86400 / 3600)) m=$(((left % 3600 + 59) / 60))
+    ((m == 60)) && { m=0; h=$((h + 1)); }
+    ((h == 24)) && { h=0; d=$((d + 1)); }
+    if ((d > 0)); then printf ' \033[90m%dd%dh\033[0m' "$d" "$h"
+    elif ((h > 0)); then printf ' \033[90m%dh%02dm\033[0m' "$h" "$m"
+    else printf ' \033[90m%dm\033[0m' "$m"; fi
 }
 
 user=$(whoami); user=${user##*\\}; user=${user##*+}; user=${user##*/}   # strip Windows DOMAIN\ / DOMAIN+
@@ -127,8 +156,8 @@ if [[ -n $used ]]; then
     [[ -n $tokens && -n $size ]] && chart+=" \033[90m($(human "$tokens")/$(human "$size"))\033[0m"
     charts+=("$chart")
 fi
-[[ -n $five ]] && charts+=("5h $(bar "$five")")
-[[ -n $week ]] && charts+=("wk $(bar "$week")")
+[[ -n $five ]] && charts+=("5h $(bar "$five")$(resets_in "$five_reset")")
+[[ -n $week ]] && charts+=("wk $(bar "$week")$(resets_in "$week_reset")")
 if ((${#charts[@]})); then
     line=${charts[0]}
     for chart in "${charts[@]:1}"; do line+="   $chart"; done

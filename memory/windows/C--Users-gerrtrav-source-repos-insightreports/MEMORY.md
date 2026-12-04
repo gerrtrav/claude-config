@@ -1,1 +1,4 @@
 - [Jira attachments via REST](jira-attachments-via-rest.md) — MCP can't attach; use JIRA_EMAIL/JIRA_API_TOKEN user env vars
+- [SSRS TEMP report test prints](ssrs-temp-report-test-prints.md) — TEMP copies on prod SSRS; SOAP upload (REST PATCH ignores content); EVOX → In Review path
+- [TT is a personal task space](tt-is-personal-task-space.md) — TT = Travis's Tasks; team/IT follow-ups go to ITHD
+- [Read ticket comments and attachments](read-ticket-comments-and-attachments.md) — compact view hides them; check before planning

@@ -210,3 +210,5 @@ Task SPPRO-3118 (2026-12-01, round 2 after QA Problem): Problem → "In Progress
 Improvement SPPRO-3548 (2026-12-03, round 3 after QA Problem: DMS approval display fixes): Problem → id 3, then "Send to QA" (851) → Ready for QA; QA comment 55820 @mentioned Sawyer; stayed assigned to the user. TT-971 → Done (41).
 
 Task SPPRO-5409 (2026-12-03, Parking Lot → id 3): "Send to QA" (851) → Ready for QA; stayed assigned to the user. QA comment 55845 @mentioned Sawyer. TT-964 → Done (41).
+
+Task SPPRO-5423 (2026-12-03, EVO/Overlay export layout): "Send to QA" (851) from In Progress → Ready for QA; QA comment 55872 first @mentioned Sawyer; the user then had it assigned to Sarah Kirchner and the mention switched to her (edited the comment). Code was already on origin + prodev and staging .env had FEATURE_EC_EVO_EXPORT_ENABLED=true. TT-969 → Done (41).

@@ -18,7 +18,7 @@ User decisions on 5429:
 - Flag `ShippingContactFieldsFeature` / `FEATURE_SHIPPING_CONTACT_FIELDS_ENABLED` (single toggle): on in staging's shared .env (backup `prodev:~/env.bak-20261201-SPPRO-5429`), off in prod.
 - Ticket description was rewritten to match these decisions.
 
-SPPRO-5428 (commit 780f7c7b0; QA fix 6dcb72a1e on 2026-12-03 made the summary show phone/email without a contact name, flag-gated; back in Ready for QA):
+SPPRO-5428 (commit 780f7c7b0; QA fixes on 2026-12-03: 6dcb72a1e shows phone/email without a contact name, flag-gated; 83ce5dee6 wraps a long email in the summary, unflagged CSS; back in Ready for QA):
 - Separate flag `ShippingContactPromptFeature` / `FEATURE_SHIPPING_CONTACT_PROMPT_ENABLED` so 5428 and 5429 ship independently.
 - User decision: anyone who can edit the quote may save the contact from the modal onto any address on the quote's account, **Default included** (AddressPolicy blocks Default in the Address Book). Only blank adphone/adcontact are filled. Frontier `customerupload.php` doesn't overwrite adcontact/adphone on Default.
 - Modal opens only on selecting a saved address with blank phone (not the order address, not addmyown); asks name only if blank, name optional. The order gets the phone on the next Save Shipping Information.
