@@ -212,3 +212,7 @@ Improvement SPPRO-3548 (2026-12-03, round 3 after QA Problem: DMS approval displ
 Task SPPRO-5409 (2026-12-03, Parking Lot → id 3): "Send to QA" (851) → Ready for QA; stayed assigned to the user. QA comment 55845 @mentioned Sawyer. TT-964 → Done (41).
 
 Task SPPRO-5423 (2026-12-03, EVO/Overlay export layout): "Send to QA" (851) from In Progress → Ready for QA; QA comment 55872 first @mentioned Sawyer; the user then had it assigned to Sarah Kirchner and the mention switched to her (edited the comment). Code was already on origin + prodev and staging .env had FEATURE_EC_EVO_EXPORT_ENABLED=true. TT-969 → Done (41).
+
+2026-12-09 (SPPRO-3548, reopened from Done for a follow-up): Done offers no QA transition; used Fast-track (3) → Send to QA (851). The user said only "move it back to QA", and the auto-mode check blocked the QA instructions comment as an action not asked for. When the request is just a move, ask before posting QA instructions or include them in the approval question.
+
+Task SPPRO-5571 (2026-12-10, Parking Lot → id 3): "Send to QA" (851) → Ready for QA; stayed assigned to the user. QA comment 56517 @mentioned Sawyer. Sub-tasks 5572–5576: Start Work (5) → Done (3). No TT mirror.

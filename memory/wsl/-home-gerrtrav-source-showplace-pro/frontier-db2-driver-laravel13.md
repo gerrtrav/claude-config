@@ -13,3 +13,5 @@ As of 2026-10-27, `bwicompanies/db2-driver` (used by showplace-pro, kanban_order
 **Why:** The user chose to follow Print App's driver for the CDC Documentation Laravel 13 upgrade (CDCDOCS-38/41/44) instead of staying on the BWI driver.
 
 **How to apply:** When planning a Laravel 13 upgrade for any of these apps, including showplace-pro, plan the switch to easi-power and copy Print App's config. Also see [[frontier-odbc-php85-ccsid]] for the PHP 8.5 NULL CHAR issue.
+
+2026-12-08 (CSO-32): colorselectordering moved to easi-power (v13 on Laravel 12.75, develop, on test server); no longer a BWI user.

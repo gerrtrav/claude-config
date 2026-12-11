@@ -12,4 +12,6 @@ Found 2026-10-28 (Nightwatch #501/#500): proprod's resolver is systemd-resolved 
 
 SPPRO-5212: Shad added /etc/hosts entries on proprod 2026-11-03 07:06 CST (45.79.43.29 showplacepro.biz proapi.showplacepro.biz; 192.168.127.10 webdocs), ticket Done; verified same day (dns ~0.0005s, no new Resolving timed out). If proprod's public IP or webdocs IP changes, update /etc/hosts. The root cause (no direct Tailscale connection, e.g. UDP 41641 blocked on-prem) is not ticketed yet.
 
+2026-12-10: stalls now several times a day since ~Dec 4 (daily at 04:05, plus random ones); Nightwatch #500 recurred 13:13 CST, job retry succeeded; resolved with comment. Direct-connection fix still unticketed.
+
 **How to apply:** for prod "Resolving timed out"/connection-timeout errors to internal hosts, check `journalctl -u tailscaled` for `open-conn-track: timeout` first (journal times are CDT). See [[server-sudo-changes-shad]].

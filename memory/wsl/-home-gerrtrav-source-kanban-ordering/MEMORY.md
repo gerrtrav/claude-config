@@ -2,3 +2,5 @@
 - [EVOX-730 DB objects deployed](evox-730-db-objects-deployed.md) — reorder-point view + missing-item log table live on Insight since 2026-10-07
 - [onbear tests hit Frontier](onbear-tests-hit-frontier.md) — test suite runs migrate:fresh on ONBEARTST (shared with staging); never run until phpunit.xml fixed
 - [rework tests hit Frontier](rework-tests-hit-frontier.md) — RefreshDatabase + DB_CONNECTION=frontier; only run offline in a container with sqlite :memory:
+- [smtp-relay-self-signed-starttls](smtp-relay-self-signed-starttls.md) — SMTP relay cert self-signed; MAIL_AUTO_TLS=false on both servers
+- [kanban-prod-one-off-test-email](kanban-prod-one-off-test-email.md) — Prod test email: PHP script over ssh, own user only

@@ -1,1 +1,2 @@
 - [Release tag format](release-tag-format.md) — tags are release-YYYY.MM.DD, not v<branch>
+- [wmu-7-plain-php-script](wmu-7-plain-php-script.md) — Plain PHP script (WMU-7); prod-only deploy, timers

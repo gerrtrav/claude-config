@@ -1,11 +1,11 @@
 ---
 name: tt-ticket-mirrors-sppro
-description: TT ("Travis's Tasks") tickets mirror SPPRO tickets (summary ends "- SPPRO-NNNN", linked Relates); Done = transition 41
+description: TT ("Travis's Tasks") tickets mirror SPPRO tickets (summary "SPPRO-NNNN - ..." since 2026-12-07, older end "- SPPRO-NNNN"; linked Relates); Done = transition 41
 metadata:
   type: project
 ---
 
-The user keeps a personal TT project ("Travis's Tasks") with a ticket mirroring each SPPRO ticket: same description, summary suffixed "- SPPRO-NNNN", linked with "Relates". Statuses: To Do (21), Next (4), Waiting on Others (3), Done (41).
+The user keeps a personal TT project ("Travis's Tasks") with a ticket mirroring each SPPRO ticket: same description, linked with "Relates". Created by the manual automation rule "Create a Task for this ticket in Travis's Tasks" (uuid 019ab647-3870-7480-b58e-5c611fff207b; edit via the Automation REST API, api.atlassian.com/automation/public/jira/<cloudId>/rest/v1/rule/<uuid>, GET then PUT the same body). On 2026-12-07 the user had its summary changed to put the key first: "SPPRO-NNNN - <summary>"; older TT tickets end "- SPPRO-NNNN". Statuses: To Do (21), Next (4), Waiting on Others (3), Done (41).
 
 On SPPRO-4988 (2026-10-15), once the SPPRO ticket went to Quality Audit, the user asked to move the linked TT ticket (TT-823) to Done; transition 41 worked directly from Next.
 

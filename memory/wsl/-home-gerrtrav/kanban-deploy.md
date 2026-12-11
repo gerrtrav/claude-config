@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 5af8a14f-e6e7-4f1c-bb9d-dc08bca12313
-  modified: 2026-10-19T18:23:31.169Z
+  modified: 2026-12-11T13:32:14.241Z
 ---
 
 kanban_ordering (`~/source/kanban_ordering`) deploys by push to bare repos that use the shared hook from [[deploy-hooks]]:
@@ -18,6 +18,9 @@ kanban_ordering (`~/source/kanban_ordering`) deploys by push to bare repos that 
   Prod kanban had never been deployed through `/srv/git` before this (no index in the bare repo), so the first run
   overwrites `/var/www/kanban` with main.
 - The old `~/repos/kanban_ordering.git` hook, `~/kb_post-receive` and `~/kb_update` are superseded.
+
+- As of 2026-12-11 the releases actually pushed are tagged `release-YYMMDD` (`-2` suffix for a second one that day),
+  matching the repo's deployment docs, not the alias's `release-YYYY.MM.DD`. Follow the docs' format.
 
 **Why:** Deploy hooks were consolidated under INFRA-119 (2026-10-19).
 **How to apply:** Ship kanban with `git deploy` (or a release tag pushed to `prod`); change deploy steps in the deploy-hooks repo, not on the server.

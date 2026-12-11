@@ -16,4 +16,8 @@ EVOX-938 (TT-977 mirrors it) pushed to origin and staging 2026-12-03 (b01e8c99c,
 
 Status 2026-12-03: deployed to prod, grants run by the user, Jira version release-261203 in EVOX (10235) on EVOX-938, release email drafted, comment for Finley posted (asks whether more machines need "Other"), TT-977 Done, EVOX-938 Done (component 10291, transition 30 from In Progress).
 
+2026-12-07: Finley asked for "Other" on every machine; EVOX-938 back In Progress. Commit 810e90081 (data migration 2026_12_07_090000_add_other_reason_code_to_every_line_machine) pushed to origin + prodev. Partial tag release-261207 (89873aac9 = release-261203 + cherry-pick) deployed to prod 2026-12-07 and tag on origin; prod verified (all 14 machines end with Other). Finley comment posted, EVOX-938 Done, Jira version release-261207 (10236) on EVOX-938, email drafted (same To/CC as 261203). Next full release: `git merge -s ours release-261207`. No new grant needed.
+
 **How to apply:** when pushing/deploying this, remind the user of the grant; offer the drop-old-tables follow-up in a later release.
+
+Done 2026-12-09: full release-261209 (654008cfc) merged release-261208-3 with -s ours; no merge -s ours pending.

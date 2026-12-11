@@ -4,6 +4,7 @@
 - [production-read-only-unless-approved](production-read-only-unless-approved.md) — Read prod freely; change it only with explicit OK
 - [create-test-quotes-allowed](create-test-quotes-allowed.md) — New test quotes on staging/local OK; existing quotes need OK
 - [single-feature-flag-for-fixes](single-feature-flag-for-fixes.md) — Flag fixes with one FEATURE_<NAME>_ENABLED toggle
+- [no-feature-flag-internal-admin-screens](no-feature-flag-internal-admin-screens.md) — Internal admin screen changes ship unflagged
 - [prefer-permissions-over-roles](prefer-permissions-over-roles.md) — Gate access on Spatie permissions, not roles
 - [missing-field-check-typo-first](missing-field-check-typo-first.md) — Check on a missing field is likely a typo; fix, don't delete
 - [ec-internal-means-internal-tables](ec-internal-means-internal-tables.md) — EC "internal" = internal_* tables only
@@ -16,9 +17,12 @@
 - [jira-parking-lot-to-in-progress](jira-parking-lot-to-in-progress.md) — SPPRO/EC transition ids: start, to QA, close
 - [jira-finish-to-qa](jira-finish-to-qa.md) — SPPRO done: land, push prodev+origin, QA comment, Quality Audit
 - [du-finish-to-qa](du-finish-to-qa.md) — DU to QA: push origin+test, comment, Sarah, In Review
+- [ithd-escalate-to-project-ticket](ithd-escalate-to-project-ticket.md) — Escalate ITHD: new Task, Relates link, public note, resolve
 - [ithd-finish-internal-qa-note](ithd-finish-internal-qa-note.md) — ITHD merged: stays In Progress, QA note
 - [ithd-draft-comments-only](ithd-draft-comments-only.md) — Never write to ITHD; give the user the comment text
 - [evox-backlog-to-in-progress](evox-backlog-to-in-progress.md) — EVOX: start only once approved; transition ids
+- [cdcdocs-finish-to-in-review](cdcdocs-finish-to-in-review.md) — CDCDOCS on test → dev comment, In Review (31)
+- [cdcdocs-jira-assignee-and-ccsid](cdcdocs-jira-assignee-and-ccsid.md) — CDCDOCS assignee Travis; 99's children are Sub-tasks; CCSID 37 save errors (152)
 - [tt-ticket-mirrors-sppro](tt-ticket-mirrors-sppro.md) — TT mirrors SPPRO; user closes TT when SPPRO hits QA
 - [jira-comment-tone](jira-comment-tone.md) — ITHD comment closing phrase and tone details
 - [jira-comment-mentions](jira-comment-mentions.md) — How to @mention in Jira comments
@@ -35,7 +39,7 @@
 
 ## Local dev and tests
 - [local-login-superadmin](local-login-superadmin.md) — Local app login for browser testing
-- [full-test-suite-save-output](full-test-suite-save-output.md) — Full suite ~8 min: background + log file; known flake
+- [full-test-suite-save-output](full-test-suite-save-output.md) — Full suite ~15 min: background + log file; known flake
 - [no-parallel-tests](no-parallel-tests.md) — Never `artisan test --parallel`
 - [pint-changed-files-only](pint-changed-files-only.md) — Pint on changed files only; stage by name
 - [sail-container-uid-mismatch](sail-container-uid-mismatch.md) — Mass storage/ test failures = uid mismatch; sail up
@@ -65,7 +69,7 @@
 - [deploy-scripts-locations](deploy-scripts-locations.md) — Release-folder deploys on both servers; rollback
 - [release-tag-naming](release-tag-naming.md) — release-YYMMDD tags; partial releases
 - [livewire-38-prod-404-rollback](livewire-38-prod-404-rollback.md) — Partial release missed a fix → 404s; diff release vs master
-- [blade-compile-race-after-activation](blade-compile-race-after-activation.md) — RootTagMissing after release = Blade compile race
+- [blade-compile-race-after-activation](blade-compile-race-after-activation.md) — RootTagMissing after release = Blade compile race; SPPRO-5317 view:precompile, never view:cache on servers
 - [production-config-cached](production-config-cached.md) — Prod .env edits need config:cache + queue:restart
 - [prod-workers-fatal-config-cache-perms](prod-workers-fatal-config-cache-perms.md) — Workers FATAL from unreadable config cache; user restarts
 - [proprod-tinker-psysh-blocked](proprod-tinker-psysh-blocked.md) — No tinker on proprod; run a bootstrap script instead
@@ -80,7 +84,6 @@
 - [msgraph-cert-production-only](msgraph-cert-production-only.md) — Graph certificates per server; local uses secret
 - [graph-outage-failed-mail-triage](graph-outage-failed-mail-triage.md) — How to triage failed mail after a Graph outage
 - [frontier-config-sync-production-only](frontier-config-sync-production-only.md) — Config codes Frontier sync is prod-only
-- [kanban-prod-one-off-test-email](kanban-prod-one-off-test-email.md) — Kanban prod test email: PHP script over ssh, own user
 
 ## Code and data gotchas
 - [quote-open-refreshes-pricing](quote-open-refreshes-pricing.md) — Opening a quote reprices it; editing job info locks it
@@ -104,40 +107,33 @@
 - [globals-exit-double-reprice-sppro-5321](globals-exit-double-reprice-sppro-5321.md) — Save and Continue slowness causes
 
 ## Open work and pending items
-- [rep-approval-dedupe-prod-pending](rep-approval-dedupe-prod-pending.md) — SPPRO-5267 rep-approval cleanup done on prod 2026-12-03
 - [dms-backfill-lost-files-pending](dms-backfill-lost-files-pending.md) — SPPRO-4975: 88 lost DMS files; awaiting user's fix choice
 - [marketing-subscription-lists-pending](marketing-subscription-lists-pending.md) — SPPRO-4802/4803 waiting on Justin's CSVs
-- [species-check-pending-api](species-check-pending-api.md) — SPPRO-5193 waits on SPPRO-5191; flag off
-- [dms-2027-staging-year-and-prod-flag](dms-2027-staging-year-and-prod-flag.md) — SPPRO-5399: staging DMS year set to 2027; prod flag on by Jan 1
+- [species-check-pending-api](species-check-pending-api.md) — SPPRO-5193 in QA; prod restrictions table empty (ITHD-4060); flags off until go-live
+- [dms-2027-staging-year-and-prod-flag](dms-2027-staging-year-and-prod-flag.md) — SPPRO-5399: staging year 2027; prod flag on by Jan 1, then SPPRO-5565
 - [sppro-5232-flags-wait-for-4180](sppro-5232-flags-wait-for-4180.md) — SPPRO-5232 flags stay off until epic 4180
 - [resource-documents-private-plan](resource-documents-private-plan.md) — SPPRO-5249 live; release 2 removes public fallback
-- [catalog-2020-private-sppro-5264](catalog-2020-private-sppro-5264.md) — SPPRO-5264 live; delete backup later
-- [catalog-2020-sharepoint-publish](catalog-2020-sharepoint-publish.md) — SPPRO-5162 prod publish steps; 5178 cleanup needs OK
+- [catalog-2020-sharepoint-publish](catalog-2020-sharepoint-publish.md) — SPPRO-5162 done except epic close (user) + SPPRO-5582 env fallback removal
 - [tailwind-3-baseline-onedrive](tailwind-3-baseline-onedrive.md) — SPPRO-4683 live; Phase 4 + epic open
-- [quote-switching-permissions-flag](quote-switching-permissions-flag.md) — SPPRO-5186 quote switching flag on in prod
 - [pro-api-prod-patch-sppro-5195](pro-api-prod-patch-sppro-5195.md) — SPPRO-5195 prod pro-api patch; awaits Jay's commit
 - [weathered-block-sppro-5208](weathered-block-sppro-5208.md) — SPPRO-5208 Weathered pro-api patch details
 - [dealer-portal-sso](dealer-portal-sso.md) — SSO epic SPPRO-5106: vendor, miniOrange, domain status
 - [legacy-site-retirement](legacy-site-retirement.md) — SPPRO-5144 legacy site retirement notes
 - [crm-integration-vendor-unknown](crm-integration-vendor-unknown.md) — Outside-CRM / BisTrack import requests
 - [confluence-docs-repo-sync](confluence-docs-repo-sync.md) — SPPRO-5291 Confluence↔repo markdown sync across repos
-- [confluence-tech-docs-lean-pass](confluence-tech-docs-lean-pass.md) — Tech docs passes done; page ids
+- [confluence-tech-docs-lean-pass](confluence-tech-docs-lean-pass.md) — Tech docs page ids; ~/schema-export; lessons
 - [confluence-user-guide-plan](confluence-user-guide-plan.md) — Staff user guide planned; not started until user says go
-- [onbear-prod-atomic-switch-scheduled](onbear-prod-atomic-switch-scheduled.md) — onbear on atomic deploys (test + prod since 11-23); release via release-YYYY.MM.DD tag to prod; Jaron DeWit is the business contact
-- [document-upload-test-deploy-hold](document-upload-test-deploy-hold.md) — DU test site runs main; DU-13 done, nothing left to merge
-- [document-upload-tests-hit-frontier](document-upload-tests-hit-frontier.md) — DU tests hit real DB2; don't run unless sqlite
-- [qualityaudit-php85-prod-pending](qualityaudit-php85-prod-pending.md) — QA app on 8.5 + atomic on test and prod (2026-11-24); release by tag
-- [cso-production-server](cso-production-server.md) — CSO prod deploy via release tags to `prod`
-- [wmu-7-plain-php-script](wmu-7-plain-php-script.md) — Webdocs Meta Updater: prod-only deploy
-- [smtp-relay-self-signed-starttls](smtp-relay-self-signed-starttls.md) — SMTP relay cert self-signed; kanban MAIL_AUTO_TLS=false
 - [ec-admin-changes-in-both-repos](ec-admin-changes-in-both-repos.md) — EC admin changes go in both repos
-- [ec-tests-use-testing-db](ec-tests-use-testing-db.md) — EC tests wipe DB; use testing DB override
-- [dms-2pct-close-2026-sppro-5407](dms-2pct-close-2026-sppro-5407.md) — SPPRO-5407 live (release-261130, partial); prod closes DMS 2% 12/4 23:59 CT
 - [env-grep-exact-names](env-grep-exact-names.md) — Grep exact .env names; a prefix leaked DMS_PASSWORD
-- [prod-flags-release-261201](prod-flags-release-261201.md) — Flags on after 261201; read-only open internal; impersonation on (perms 253 + 254 quote editing)
-- [evo-export-numeric-sort-pending](evo-export-numeric-sort-pending.md) — SPPRO-5425/EC-79 in QA; prod import runs in EC app; ec-sync wipes SPPRO copy
-- [shipping-contact-fields-sppro-5427](shipping-contact-fields-sppro-5427.md) — 5429 in QA (E.164, flag staging-only); 5428 modal saves to any account address incl. Default
-- [linelog-reason-codes-evox-938](linelog-reason-codes-evox-938.md) — EVOX-938: release-261203 partial tagged; prod grant script in proprod ~; merge -s ours before next full release
-- [dms-submission-details-sppro-5437](dms-submission-details-sppro-5437.md) — SPPRO-5437 in QA; flag on staging only; voucher audits unflagged
-- [ec-lookup-only-cutover-plan](ec-lookup-only-cutover-plan.md) — EC editing → SPPRO-5410 section page (docs/SPPRO-5410-plan.md); EC app unchanged
-- [dark-mode-epic-sppro-4709](dark-mode-epic-sppro-4709.md) — SPPRO-4709 tickets, decisions, html.dark; Tasks 1+2 landed; Task 2 pushed, flags on staging; Task 3 (5471) landed + on staging, awaiting design sign-off; Task 4 (5472) in progress in worktree
+- [prod-flags-release-261201](prod-flags-release-261201.md) — Which prod flags are on, which were left off, and why
+- [evo-export-numeric-sort-pending](evo-export-numeric-sort-pending.md) — SPPRO-5425/EC-79 in QA; import runs in EC app
+- [shipping-contact-fields-sppro-5427](shipping-contact-fields-sppro-5427.md) — Epic 5427: 5429/5571 in QA; flags staging-only, off in prod
+- [linelog-reason-codes-evox-938](linelog-reason-codes-evox-938.md) — EVOX-938 live (no flag); old line_* tables still to drop
+- [dms-submission-details-sppro-5437](dms-submission-details-sppro-5437.md) — SPPRO-5437 in QA; flag staging-only; voucher audits unflagged
+- [ec-lookup-only-cutover-plan](ec-lookup-only-cutover-plan.md) — EC editing moves to SPPRO-5410 section page; EC app unchanged
+- [dark-mode-epic-sppro-4709](dark-mode-epic-sppro-4709.md) — SPPRO-4709 tickets, decisions, current task status
+- [flag-cleanup-epic-sppro-5508](flag-cleanup-epic-sppro-5508.md) — SPPRO-5508 removes prod-on flags; legacy flags added 12-10 (5577); 3 kept as switches
+- [staging-dms-faqs-leftover-sppro-5014](staging-dms-faqs-leftover-sppro-5014.md) — Staging default DB fixed 12-07; drop dms.dms_faqs still open
+- [unsubscribe-tracking-sppro-4249](unsubscribe-tracking-sppro-4249.md) — SPPRO-4249 in prod, flag off; comment on ticket when it goes on
+- [sppro-5566-waits-for-feature-release](sppro-5566-waits-for-feature-release.md) — SPPRO-5566 blocked until its feature is tested and published
+- [profile-mgmt-launch-followups-sarah](profile-mgmt-launch-followups-sarah.md) — SPPRO-5583..5588 from Sarah's Q&A; Tyler 5583-87, user 5588

@@ -4,3 +4,4 @@
 - [settings-backup](settings-backup.md) — dotfiles/Claude settings backed up in 3 GitHub repos; how edits flow back
 - [sudo-needs-own-terminal](sudo-needs-own-terminal.md) — server sudo needs a password; give the user commands for their own terminal, not `!`
 - [documentupload deploy](documentupload-deploy.md) — atomic deploys on test+prod (DU-29); switch-over punch list in deploy-hooks/docs
+- [EVOX Done needs Component](evox-done-needs-component.md) — set Components (Kanban: Inventory Management) before Move to Done
