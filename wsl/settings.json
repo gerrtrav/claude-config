@@ -11,6 +11,18 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/home/gerrtrav/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
@@ -21,7 +33,7 @@
     "cc-plugin-you-should-know@builtin": true
   },
   "effortLevel": "medium",
-  "theme": "dark",
+  "theme": "dark-ansi",
   "autoMode": {
     "environment": [
       "### Org-wide",
