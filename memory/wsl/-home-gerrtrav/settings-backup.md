@@ -18,4 +18,4 @@ Settings are backed up in three private GitHub repos (set up 2026-10-27):
 
 **How to apply:** when the user changes settings, remind them to commit in the right repo. Push only when the user asks (yadm and dotfiles-windows pushes worked from Claude when asked, 2026-12-11); copying out of `~/.ssh` is blocked, so hand that to the user with `!`. Related: [[ec-sync]].
 
-The WSL symlinks into claude-config break easily: `sed -i`, herdr and other tools that rewrite `~/.claude/settings.json` swap the link for a plain file, so the repo silently goes stale (found 2026-12-11; `statusline.sh` is also a plain copy). Run `ls -l ~/.claude` before committing, and copy the live file back into the repo first if it isn't a link.
+The WSL symlinks into claude-config break easily: `sed -i`, herdr and other tools that rewrite `~/.claude/settings.json` swap the link for a plain file, so the repo silently goes stale (found 2026-12-11 on settings.json and statusline.sh; both re-linked). Run `ls -l ~/.claude` before committing, and copy the live file back into the repo first if it isn't a link.
