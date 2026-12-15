@@ -29,7 +29,7 @@ if [ "${1:-}" = "--pull-windows" ]; then
     cp "$win/CLAUDE.md" "$repo/CLAUDE.md"
     mkdir -p "$repo/docs" && cp "$win"/docs/*.md "$repo/docs/"
     cp "$win/settings.json" "$win/statusline.sh" "$repo/windows/"
-    cp "$win/hooks/notify-windows.ps1" "$repo/windows/hooks/"
+    cp "$win/hooks/notify-windows.ps1" "$win/hooks/sql-readonly-guard.ps1" "$repo/windows/hooks/"
     for d in "$win"/projects/*/memory; do
         [ -d "$d" ] && rsync -a "$d/" "$repo/memory/windows/$(basename "$(dirname "$d")")/"
     done
@@ -61,7 +61,7 @@ if [ -d "/mnt/c/Users/${win_user:-$USER}" ]; then
     cp "$repo/CLAUDE.md" "$win/CLAUDE.md"
     mkdir -p "$win/docs" && cp "$repo"/docs/*.md "$win/docs/"
     cp "$repo/windows/settings.json" "$repo/windows/statusline.sh" "$win/"
-    cp "$repo/windows/hooks/notify-windows.ps1" "$win/hooks/"
+    cp "$repo/windows/hooks/notify-windows.ps1" "$repo/windows/hooks/sql-readonly-guard.ps1" "$win/hooks/"
     for d in "$repo"/memory/windows/*/; do
         p=$(basename "$d")
         mkdir -p "$win/projects/$p/memory"

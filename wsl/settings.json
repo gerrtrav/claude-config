@@ -23,6 +23,20 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "& \"$env:USERPROFILE\\.claude\\hooks\\sql-readonly-guard.ps1\"",
+            "timeout": 30,
+            "statusMessage": "Checking database command is read-only"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
