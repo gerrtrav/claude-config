@@ -25,6 +25,9 @@ Host prodev
 Host proprod
   User travisgerry
   Hostname 100.94.240.37
+Host proproxy
+  User travisgerry
+  Hostname 100.81.111.113
 Host proxy1
   User travisgerry
   Hostname 192.168.124.36
