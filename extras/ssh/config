@@ -34,6 +34,9 @@ Host proxy1
 Host proxy2
   User travisgerry
   Hostname 192.168.124.37
+Host proreplica
+  User travisgerry
+  Hostname 192.168.124.110
 Host type
   User ladmin
   Hostname 192.168.125.26
